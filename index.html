@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Continuous improvement on a fulfilment-centre floor: one day of Gemba walks, Kaizen and standard work, plus a working gap-to-benchmark tracker.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23131921'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='24' text-anchor='middle' fill='white'%3EUB%3C/text%3E%3C/svg%3E">
+<title>Closing the Gap</title>
+<meta name="claude:search" content="A personal portfolio page for a continuous improvement manager role in a fulfilment centre. It follows one day on the warehouse floor with timestamped tickets, a 5S and 4M audit card, an evidence table, four work cases and an interactive Kaizen tracker that charts units per hour against a benchmark.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,700;62..125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one day on a fulfilment-centre floor. A squid-ink hero with the PDCA clock, then a sticky shift clock beside eight timestamped tickets that light up as each is read. Orange is kept for time and progress only. */
+:root{
+  --bg:#F5F7F7; --surface:#FFFFFF; --surface-2:#EEF1F2; --line:#D5D9D9; --ink:#0F1111; --body:#333838; --dim:#565959;
+  --band:#131921; --band-2:#232F3E; --band-ink:#FFFFFF; --band-dim:#B6C0C9;
+  --time:#FF9900; --time-ink:#7A4A00; --time-tint:#FFF3E0; --link:#007185; --ok:#067D62; --ok-tint:#E6F4F0;
+  --f-head:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --maxw:1140px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1318; --surface:#161D25; --surface-2:#1C2530; --line:#2C3743; --ink:#EEF1F3; --body:#C9D0D6; --dim:#9AA4AD;
+  --band:#0A0E13; --band-2:#18222E; --band-ink:#FFFFFF; --band-dim:#A9B4BE;
+  --time:#FFA62B; --time-ink:#FFC46B; --time-tint:#2A2113; --link:#4CC3D1; --ok:#4CC9A3; --ok-tint:#14261F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1318; --surface:#161D25; --surface-2:#1C2530; --line:#2C3743; --ink:#EEF1F3; --body:#C9D0D6; --dim:#9AA4AD;
+  --band:#0A0E13; --band-2:#18222E; --band-ink:#FFFFFF; --band-dim:#A9B4BE;
+  --time:#FFA62B; --time-ink:#FFC46B; --time-tint:#2A2113; --link:#4CC3D1; --ok:#4CC9A3; --ok-tint:#14261F; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--body);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,summary:focus-visible,.lp:focus-visible{outline:3px solid var(--time);outline-offset:3px}
+h1,h2,h3{font-family:var(--f-head);color:var(--ink);text-wrap:balance;line-height:1.1;margin:0}
+p{margin:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.illus{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--time-ink);background:var(--time-tint);padding:2px 8px;border-radius:3px;white-space:nowrap}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--band);color:var(--band-ink);border-bottom:1px solid var(--band-2)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.name{font-family:var(--f-head);font-weight:800;font-stretch:112%;font-size:1.05rem;white-space:nowrap;color:var(--band-ink)}
+.top nav{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+.top nav a{color:var(--band-dim);text-decoration:none;font-size:.88rem;white-space:nowrap}
+.top nav a:hover{color:var(--band-ink)}
+@media (max-width:720px){.top nav{display:none}}
+
+/* hero */
+.hero{background:var(--band);color:var(--band-ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:64px 72px}
+.hero .eyebrow{color:var(--band-dim)}
+.hero h1{color:var(--band-ink);font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;font-stretch:118%;letter-spacing:-.01em;margin-top:14px}
+.hero h1 em{font-style:normal;color:var(--time)}
+.hero .lede{color:var(--band-dim);font-size:1.12rem;max-width:56ch;margin-top:20px}
+.hero .lede strong{color:var(--band-ink);font-weight:600}
+.contact{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-family:var(--f-mono);font-size:.84rem;color:var(--band-ink)}
+.contact span{user-select:all}
+.clock{justify-self:center;width:min(340px,100%);aspect-ratio:1;max-width:100%;position:relative}
+.clock svg{width:100%;height:100%;display:block}
+.clock .face{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.clock .t{font-family:var(--f-mono);font-weight:600;font-size:clamp(3rem,9vw,4.6rem);color:var(--band-ink);line-height:1}
+.clock .s{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--band-dim);margin-top:8px}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-block:44px 52px;gap:36px}.clock{width:min(260px,100%)}}
+
+section{padding-block:72px}
+.sec-head{display:flex;flex-direction:column;gap:10px;max-width:62ch;margin-bottom:36px}
+.sec-head h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;font-stretch:110%}
+.sec-head p{color:var(--dim)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center}
+.ring{width:96px;height:96px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-weight:600;font-size:1.25rem;color:var(--ink)}
+.stat p{font-size:.93rem}
+@media (max-width:860px){.stats{grid-template-columns:1fr}}
+
+/* order journey */
+.journey{display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;align-items:start}
+.card-clock{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px}
+.card-clock .big{font-family:var(--f-mono);font-weight:600;font-size:2.6rem;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--surface-2);border-radius:3px;margin:16px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--time);border-radius:3px;transition:width .5s ease}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;padding:7px 8px;border-radius:4px;font-size:.92rem;color:var(--dim);transition:background .3s,color .3s}
+.steps li .mono{font-size:.82rem}
+.steps li.on{background:var(--time-tint);color:var(--ink)}
+.steps li.on .mono{color:var(--time-ink)}
+.tickets{display:flex;flex-direction:column;gap:22px}
+.ticket{background:var(--surface);border:1px solid var(--line);border-radius:6px;display:grid;grid-template-columns:120px minmax(0,1fr)}
+.ticket .stamp{border-right:2px dashed var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:6px}
+.ticket .stamp .mono{font-size:1.5rem;font-weight:600;color:var(--time-ink)}
+.ticket .stamp span{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.ticket .bodyt{padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ticket h3{font-size:1.3rem;font-weight:700;font-stretch:108%}
+.ticket .watch{font-size:.9rem;color:var(--dim)}
+.ticket .watch b{color:var(--ink);font-weight:600}
+.ticket .from{border-top:1px solid var(--line);padding-top:12px;font-size:.95rem}
+.ticket .from b{display:block;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);margin-bottom:4px;font-weight:600}
+.ticket.on{border-color:var(--time)}
+@media (max-width:860px){.journey{grid-template-columns:1fr}.card-clock{position:static}.ticket{grid-template-columns:1fr}.ticket .stamp{border-right:0;border-bottom:2px dashed var(--line);flex-direction:row;align-items:baseline;gap:12px;padding:16px 22px}}
+
+/* audit card */
+.audit{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.audit-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;padding:18px 22px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.audit-head h3{font-size:1.15rem;font-stretch:108%}
+.audit-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.audit-col{padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.audit-col + .audit-col{border-left:1px solid var(--line)}
+.audit-col h4{margin:0;font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.chk{display:grid;grid-template-columns:28px 110px minmax(0,1fr);gap:10px;align-items:baseline;font-size:.94rem}
+.chk .box{width:18px;height:18px;border:2px solid var(--ok);border-radius:3px;display:inline-grid;place-items:center;color:var(--ok);font-size:.75rem;font-weight:700}
+.chk .box.miss{border-color:var(--time);color:var(--time-ink)}
+.chk .k{font-family:var(--f-mono);font-size:.84rem;color:var(--ink);font-weight:600}
+.audit-foot{padding:14px 22px;border-top:1px solid var(--line);font-size:.9rem;color:var(--dim)}
+@media (max-width:860px){.audit-grid{grid-template-columns:1fr}.audit-col + .audit-col{border-left:0;border-top:1px solid var(--line)}.chk{grid-template-columns:28px minmax(0,1fr)}.chk .k{grid-column:2}.chk .d{grid-column:2}}
+
+/* brief table */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:600;background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--ink);font-weight:600;width:34%}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ok);background:var(--ok-tint);padding:2px 8px;border-radius:3px;margin-top:6px}
+
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.case h3{font-size:1.25rem;font-stretch:108%}
+.case .lesson{border-top:1px solid var(--line);padding-top:12px;font-size:.93rem;color:var(--dim)}
+.case .lesson b{color:var(--ink)}
+@media (max-width:860px){.cases{grid-template-columns:1fr}}
+
+/* leadership principles */
+.lps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lp{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:border-color .25s,transform .25s}
+.lp h3{font-size:1.05rem;font-stretch:104%}
+.lp .tag{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--time-ink)}
+.lp p{font-size:.93rem}
+.lp:hover,.lp:focus-visible{border-color:var(--time);transform:translateY(-3px)}
+@media (max-width:860px){.lps{grid-template-columns:1fr}}
+
+/* plan */
+.plan-bar{height:10px;background:var(--surface-2);border-radius:5px;overflow:hidden;margin-bottom:20px}
+.plan-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--link),var(--time));border-radius:5px;transform-origin:left}
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.phase .mono{color:var(--time-ink);font-size:.82rem;font-weight:600}
+.phase h3{font-size:1.1rem}
+.phase p{font-size:.93rem}
+@media (max-width:860px){.plan{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.plan{grid-template-columns:1fr}}
+
+/* AI */
+.ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.ai ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+@media (max-width:860px){.ai{grid-template-columns:1fr}}
+
+/* faq */
+.faq{display:flex;flex-direction:column;gap:12px;max-width:820px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:6px}
+summary{cursor:pointer;padding:18px 22px;font-family:var(--f-head);font-weight:700;font-size:1.08rem;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--f-mono);color:var(--time-ink)}
+details[open] summary::after{content:"−"}
+.ans{padding:0 22px 20px;display:flex;flex-direction:column;gap:10px}
+.ans dl{margin:0;display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 16px}
+.ans dt{font-weight:600;color:var(--ink)}
+.ans dd{margin:0}
+@media (max-width:600px){.ans dl{grid-template-columns:1fr}.ans dd{margin-bottom:6px}}
+
+.close{background:var(--band);color:var(--band-ink)}
+.close .wrap{padding-block:56px;display:flex;flex-direction:column;gap:14px}
+.close h2{color:var(--band-ink);font-size:clamp(1.6rem,3.4vw,2.3rem);font-stretch:112%;max-width:30ch}
+.close .contact{margin-top:6px}
+.close .fine{color:var(--band-dim);font-size:.82rem;margin-top:18px}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i,.steps li,.lp{transition:none}}
+</style>
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="name">Urvishkumar Badreshiya</span>
+    <nav aria-label="Sections">
+      <a href="#day">The day</a><a href="#audit">Floor walk</a><a href="#brief">Your brief</a><a href="#cases">Cases</a><a href="#plan">First 90 days</a><a href="#tracker">Tracker</a><a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Continuous Improvement Manager, MEATR ACES · Amazon fulfilment · Dubai</p>
+      <h1>Close the gap, <em>one Kaizen at a time</em></h1>
+      <p class="lede">For 7+ years I have run busy floors: quick-service restaurants in the UK and a factory floor in India. The work that carried across is the work this role asks for: <strong>walk the floor, read yesterday's numbers, find the biggest loss, fix it with the team, and make the fix the standard.</strong> This page follows one day on a fulfilment-centre floor and shows where my work fits.</p>
+      <div class="contact"><span>urvish.mb@gmail.com</span><span>+91 99988 28555</span><span>linkedin.com/in/urvishkumar-badreshiya</span></div>
+    </div>
+    <div class="clock" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="88" fill="none" stroke="var(--band-2)" stroke-width="10"/>
+        <circle id="heroArc" cx="100" cy="100" r="88" fill="none" stroke="var(--time)" stroke-width="10" stroke-linecap="round" stroke-dasharray="552.9" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+        <g stroke="var(--band-dim)" stroke-width="2">
+          <line x1="100" y1="6" x2="100" y2="16"/><line x1="194" y1="100" x2="184" y2="100"/><line x1="100" y1="194" x2="100" y2="184"/><line x1="6" y1="100" x2="16" y2="100"/>
+        </g>
+      </svg>
+      <div class="face"><div><div class="t" id="heroT">PDCA</div><div class="s">plan, do, check, act</div></div></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat">
+        <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--surface-2)" stroke-width="9"/><circle class="arc" cx="50" cy="50" r="42" fill="none" stroke="var(--time)" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="224.3"/></svg><span class="v"><span class="num" data-to="15">15</span>%</span></div>
+        <p>Gain in operational efficiency at Shake Shack Birmingham, from reading daily sales, labour and throughput data to find the bottlenecks.</p>
+      </div>
+      <div class="stat">
+        <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--surface-2)" stroke-width="9"/><circle class="arc" cx="50" cy="50" r="42" fill="none" stroke="var(--time)" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="0"/></svg><span class="v"><span class="num" data-to="4">4</span></span></div>
+        <p>Employers where I have run Kaizen events with my teams: a plant in India and three UK food businesses.</p>
+      </div>
+      <div class="stat">
+        <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--surface-2)" stroke-width="9"/><circle class="arc" cx="50" cy="50" r="42" fill="none" stroke="var(--time)" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="0"/></svg><span class="v"><span class="num" data-to="13">13</span></span></div>
+        <p>Checkpoints on the walk I made before every service at Shake Shack, from the entrance to the staff area.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="day" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">One day on the floor</p>
+      <h2>Where a site's gap to benchmark closes</h2>
+      <p>The day follows the one the role describes; site details are illustrative. Each ticket ends with what I have already done, in a restaurant or a plant.</p>
+    </div>
+    <div class="journey">
+      <aside class="card-clock" aria-label="Shift clock">
+        <p class="eyebrow">Shift clock <span class="illus">illustrative</span></p>
+        <div class="big" id="clockT" style="margin-top:12px">07:00</div>
+        <div class="bar"><i id="clockBar"></i></div>
+        <ol class="steps" id="steps">
+          <li data-i="0"><span class="mono">07:00</span><span>Gemba walk</span></li>
+          <li data-i="1"><span class="mono">08:30</span><span>Yesterday's numbers</span></li>
+          <li data-i="2"><span class="mono">10:00</span><span>Fix the deviation</span></li>
+          <li data-i="3"><span class="mono">13:00</span><span>Kaizen event</span></li>
+          <li data-i="4"><span class="mono">15:00</span><span>Technology rollout</span></li>
+          <li data-i="5"><span class="mono">16:30</span><span>Standard work audit</span></li>
+          <li data-i="6"><span class="mono">Fri</span><span>Leadership update</span></li>
+          <li data-i="7"><span class="mono">Next</span><span>Share the fix</span></li>
+        </ol>
+      </aside>
+      <div class="tickets">
+        <article class="ticket" data-i="0" data-t="07:00" data-p="0">
+          <div class="stamp"><span class="mono">07:00</span><span>Gemba walk</span></div>
+          <div class="bodyt">
+            <h3>The floor shows the loss before the report does</h3>
+            <p>Associates know where their minutes go. The morning walk is where I ask them, at the station, while the work is happening.</p>
+            <p class="watch"><b>What I would watch:</b> queues at induct and pack, idle stations, items handled twice, safety near-misses.</p>
+            <p class="from"><b>From my work</b>At Shake Shack I walked a 13-checkpoint travel path before every service. At Vikram Engineering I ran weekly scored 5S audits on the shop floor.</p>
+          </div>
+        </article>
+        <article class="ticket" data-i="1" data-t="08:30" data-p="14">
+          <div class="stamp"><span class="mono">08:30</span><span>Yesterday's numbers</span></div>
+          <div class="bodyt">
+            <h3>Deviations are found in the data, then confirmed on the floor</h3>
+            <p>A dip in one process path shows up in yesterday's figures. The walk tells me why.</p>
+            <p class="watch"><b>What I would watch:</b> units per hour by process path against benchmark, labour hours against plan.</p>
+            <p class="from"><b>From my work</b>As site manager I read POS and labour figures every day, set the daily and weekly forecasts myself and planned deployment to them.</p>
+          </div>
+        </article>
+        <article class="ticket" data-i="2" data-t="10:00" data-p="28">
+          <div class="stamp"><span class="mono">10:00</span><span>Fix the deviation</span></div>
+          <div class="bodyt">
+            <h3>Every deviation gets an owner and a fix by the next shift</h3>
+            <p>Operations leaders own the floor. My part is a clear cause, a fix they agree with, and a date.</p>
+            <p class="watch"><b>What I would watch:</b> open corrective actions, deviations that come back.</p>
+            <p class="from"><b>From my work</b>At Shake Shack I built a complaints and delivery-refund tracker that logged each case by shift and cause. It was taken up beyond Birmingham.</p>
+          </div>
+        </article>
+        <article class="ticket" data-i="3" data-t="13:00" data-p="43">
+          <div class="stamp"><span class="mono">13:00</span><span>Kaizen event</span></div>
+          <div class="bodyt">
+            <h3>One process, one team, one before-and-after number</h3>
+            <p>A Kaizen event takes the biggest loss on one path and works it with the people who run it.</p>
+            <p class="watch"><b>What I would watch:</b> cycle time, walking distance, defects per thousand units.</p>
+            <p class="from"><b>From my work</b>I have run Kaizen events at all four of my employers. At Vikram, a fishbone across man, machine, method and material separated the causes of a seasonal quality fault before we fixed it.</p>
+          </div>
+        </article>
+        <article class="ticket" data-i="4" data-t="15:00" data-p="57">
+          <div class="stamp"><span class="mono">15:00</span><span>Technology rollout</span></div>
+          <div class="bodyt">
+            <h3>A new system only counts once the floor uses it</h3>
+            <p>Network programmes land on the site. Adoption, training and proof of impact happen on the floor.</p>
+            <p class="watch"><b>What I would watch:</b> adoption by shift, training completed, the metric the system was meant to move.</p>
+            <p class="from"><b>From my work</b>Before Fresh Bake opened, I tested its tills and menu set-up and reported the faults, then trained the crew on the launch procedures I helped write.</p>
+          </div>
+        </article>
+        <article class="ticket" data-i="5" data-t="16:30" data-p="71">
+          <div class="stamp"><span class="mono">16:30</span><span>Standard work audit</span></div>
+          <div class="bodyt">
+            <h3>A fix that is not written down lasts a week</h3>
+            <p>Standard work is what keeps a gain when the person who found it is on leave.</p>
+            <p class="watch"><b>What I would watch:</b> standard work followed, visual standards in place, audit actions closed.</p>
+            <p class="from"><b>From my work</b>Teams followed procedures I wrote: Shake Shack checklists for opening, closing, expo and rider hand-off, Fresh Bake's launch documents, and work instructions at Vikram.</p>
+          </div>
+        </article>
+        <article class="ticket" data-i="6" data-t="Fri" data-p="86">
+          <div class="stamp"><span class="mono">Fri</span><span>Leadership update</span></div>
+          <div class="bodyt">
+            <h3>Leadership sees the gap every week, on one page</h3>
+            <p>Where the site stands against benchmark, what was banked this week, and what is next.</p>
+            <p class="watch"><b>What I would watch:</b> the gap trend, savings confirmed, next week's Kaizen.</p>
+            <p class="from"><b>From my work</b>Each period I explained Birmingham's results against budget to the General Manager and area manager, comparing the site with the group's other restaurants.</p>
+          </div>
+        </article>
+        <article class="ticket" data-i="7" data-t="Next" data-p="100">
+          <div class="stamp"><span class="mono">Next</span><span>Share the fix</span></div>
+          <div class="bodyt">
+            <h3>A best practice is proven when a second site gets the same result</h3>
+            <p>The network gains when a fix travels, with the numbers that show it works.</p>
+            <p class="watch"><b>What I would watch:</b> practices shared, and the result at the second site.</p>
+            <p class="from"><b>From my work</b>Fixes from my Greggs shop went to the two shops I covered each week. A checklist and a tracker I built at Shake Shack were taken up by other sites.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="audit" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The daily walk</p>
+      <h2>A 5S and 4M card for a fulfilment-centre process path</h2>
+      <p>The card I would take round the floor each morning. It is built from the weekly scored 5S audits I ran at Vikram Engineering, fishbone analysis by man, machine, method and material, and Kaizen events at four employers.</p>
+    </div>
+    <div class="audit">
+      <div class="audit-head"><h3>Floor walk · Outbound pack · 07:00</h3><span class="illus">illustrative · 9 of 10</span></div>
+      <div class="audit-grid">
+        <div class="audit-col">
+          <h4>5S</h4>
+          <div class="chk"><span class="box">✓</span><span class="k">Sort</span><span class="d">Empty totes, damaged stock and stray items cleared from pack stations before volume ramps.</span></div>
+          <div class="chk"><span class="box">✓</span><span class="k">Set in order</span><span class="d">Boxes, tape and labels at the point of use; every station laid out the same way.</span></div>
+          <div class="chk"><span class="box">✓</span><span class="k">Shine</span><span class="d">Conveyors, benches and floor clean; spills logged and cleared.</span></div>
+          <div class="chk"><span class="box miss">!</span><span class="k">Standardise</span><span class="d">Standard work sheet missing at station 12. Action: reprint today, owner named.</span></div>
+          <div class="chk"><span class="box">✓</span><span class="k">Sustain</span><span class="d">Yesterday's score posted; open actions have an owner and a date.</span></div>
+        </div>
+        <div class="audit-col">
+          <h4>4M</h4>
+          <div class="chk"><span class="box">✓</span><span class="k">Man</span><span class="d">Headcount matches the volume plan; cross-trained cover named for each path.</span></div>
+          <div class="chk"><span class="box">✓</span><span class="k">Machine</span><span class="d">Scanners charged; conveyor stops and faults logged with maintenance.</span></div>
+          <div class="chk"><span class="box">✓</span><span class="k">Method</span><span class="d">Pack steps followed as written; one spot check per station.</span></div>
+          <div class="chk"><span class="box">✓</span><span class="k">Material</span><span class="d">Box sizes and packing materials stocked for the peak.</span></div>
+          <div class="chk"><span class="box">✓</span><span class="k">Safety</span><span class="d">Walkways and fire exits clear; vehicle routes marked.</span></div>
+        </div>
+      </div>
+      <p class="audit-foot">Anything that fails twice in a week becomes the subject of a Kaizen event, with a before and after number.</p>
+    </div>
+  </div>
+</section>
+
+<section id="brief" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Your brief, my evidence</p>
+      <h2>Where to find each requirement</h2>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>The role asks for</th><th>Where the evidence is</th></tr></thead>
+        <tbody>
+          <tr><td>Data and metrics to decide on improvements<br><span class="pill">Strong</span></td><td>Daily sales and labour data, forecasts I set myself, and a multi-site tracker; tickets 08:30 and 10:00 here. CV.</td></tr>
+          <tr><td>Process improvement, Kaizen<br><span class="pill">Strong</span></td><td>Kaizen at four employers, weekly scored 5S and fishbone analysis; ticket 13:00 and the card above. Lean results at Vikram on the CV.</td></tr>
+          <tr><td>Audit standards and drive corrective actions<br><span class="pill">Strong</span></td><td>Independent food safety, health and safety and brand audits; ticket 16:30 here. Scores on the CV.</td></tr>
+          <tr><td>Clear communication with internal and external stakeholders<br><span class="pill">Strong</span></td><td>Suppliers, three delivery platforms, contractors, and brand audits walked with the franchisor's US team.</td></tr>
+          <tr><td>Bachelor's degree in engineering or business<br><span class="pill">Strong</span></td><td>B.Tech in Mechanical Engineering and an MBA in Operations Management, Aston University.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="cases" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Four cases</p>
+      <h2>Pressure, systems, method and people</h2>
+    </div>
+    <div class="cases">
+      <article class="case">
+        <p class="eyebrow">Pressure · Shake Shack Birmingham · 28 May 2025</p>
+        <h3>International Burger Day, with a delivery at the back door</h3>
+        <p>We ran buy-one-get-one-free on every burger, and the queue had formed behind the shutter by 10:30. At 11:00, as we opened, a delivery worth about £4,000 arrived. Fresh and frozen stock could not sit outside. I took the two slower team members off the expo station, where orders are checked and handed out, to put it away. Then I ran expo alone, with 15 to 20 orders on the screen.</p>
+        <p>It held because most of the team could work most stations, and people came across to help when their own station allowed. By 11:30 the stock was away. I stepped off the stations to manage the floor, restock and run the temperature checks. We took about £4,500 by 15:00 and about £11,000 that day.</p>
+        <p class="lesson"><b>What it taught:</b> cross-training is what saves the worst day, and someone has to stand back and see the whole floor.</p>
+      </article>
+      <article class="case">
+        <p class="eyebrow">Systems · Fresh Bake, Leicester · 2024</p>
+        <h3>One fix the whole team could run without me</h3>
+        <p>A couple who could neither hear nor speak came in, both allergic to dairy. Ordering took a long time and risked a mistake. I gave them pen and paper and showed them each ingredient one by one, and served an iced latte with oat milk and an iced mocha with almond milk.</p>
+        <p>After their second visit I put their order on a note at the counter and briefed the team. From then on anyone could serve them in seconds, safely. On my last shift they asked for a photo with me.</p>
+        <p class="lesson"><b>What it taught:</b> a good fix is one the next shift can repeat without you.</p>
+      </article>
+      <article class="case">
+        <p class="eyebrow">Method · Vikram Engineering Works, Gujarat</p>
+        <h3>A fault that came back with the seasons</h3>
+        <p>Surface roughness on our spinning rings drifted with the seasons, and customers noticed. I used a fishbone across man, machine, method and material to separate the causes, then tested a technical fix on the line.</p>
+        <p>The fix did not remove every variation, and it did not need to. It stabilised output enough that the complaints fell away.</p>
+        <p class="lesson"><b>What it taught:</b> problem-solving is a spectrum. Solving most of a problem, and measuring it, still counts.</p>
+      </article>
+      <article class="case">
+        <p class="eyebrow">People · Shake Shack Birmingham</p>
+        <h3>He showed me how to manage him</h3>
+        <p>One team member worked slowly, and I was ready to end his probation. After a shift I talked to him as a colleague, and he told me about a condition I had not known about. He explained how to hand him tasks, and I built his shifts around his strengths.</p>
+        <p>When the area manager later wanted him dismissed over one wrong order, I asked for a month. Two months after our talk he won Employee of the Month.</p>
+        <p class="lesson"><b>What it taught:</b> before deciding someone is slow, ask what would make them fast.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Leadership Principles</p>
+      <h2>Six moments from my work, matched to six principles</h2>
+    </div>
+    <div class="lps">
+      <div class="lp" tabindex="0"><span class="tag">Ownership</span><h3>Supplier prices, after hours</h3><p>At Fresh Bake I believed the uniform and ingredient quotes could be beaten. I researched local suppliers after my shifts and said nothing until I had a better price; the Operations Director checked it and switched.</p></div>
+      <div class="lp" tabindex="0"><span class="tag">Dive Deep</span><h3>Time it before you hand it over</h3><p>I do each task myself first and time it. Then I hand it to the team with a time limit and coaching, and the shift runs with fewer people.</p></div>
+      <div class="lp" tabindex="0"><span class="tag">Learn and Be Curious</span><h3>The first day at Greggs</h3><p>New to the UK, a supervisor walked out and I was alone at the front. The accent and the pace were hard. I nearly called to quit that night, then went back and learned both.</p></div>
+      <div class="lp" tabindex="0"><span class="tag">Hire and Develop the Best</span><h3>The interview that did not go well</h3><p>A young man who had just arrived in the UK struggled in his Fresh Bake interview. I remembered my own first week and hired him. After I left, he became the store's Assistant Manager.</p></div>
+      <div class="lp" tabindex="0"><span class="tag">Insist on the Highest Standards</span><h3>Everyone tastes everything</h3><p>Before Shake Shack Birmingham opened, each team member made and rated every item. On shift I asked spot questions and rewarded right answers with recognition cards.</p></div>
+      <div class="lp" tabindex="0"><span class="tag">Earn Trust</span><h3>A card from every team member</h3><p>When I left, every single team member wrote in my farewell card.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="plan" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">First 90 days</p>
+      <h2>Learn the site, then close its gap</h2>
+    </div>
+    <div class="plan-bar"><i id="planBar"></i></div>
+    <div class="plan">
+      <div class="phase"><span class="mono">Days 1–15</span><h3>Learn</h3><p>Work each process path, inbound, outbound and ICQA, and learn the site's metrics and its benchmark.</p></div>
+      <div class="phase"><span class="mono">Days 16–30</span><h3>Find the gap</h3><p>Gemba walks on every path; map where the site trails benchmark and size each loss.</p></div>
+      <div class="phase"><span class="mono">Days 31–60</span><h3>Fix and test</h3><p>A Kaizen event each week on the biggest loss, each with a before and after number.</p></div>
+      <div class="phase"><span class="mono">Days 61–90</span><h3>Lock in and share</h3><p>Write the wins into standard work, report them weekly, and package one for another site.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tracker" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Built with AI</p>
+      <h2>A Kaizen tracker for closing the gap</h2>
+      <p>I directed an AI tool to build this from the way I run improvement work: a baseline, a benchmark, one change at a time, and a number every week. Sample data only. It sits beside FIREWATCH OS, a household dashboard I built the same way and use every day.</p>
+    </div>
+    <div class="kt" id="kaizen-tracker">
+      <style>
+      .kt{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+      .kt-set{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
+      .kt label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--dim)}
+      .kt input,.kt select{font:600 16px/1.2 var(--f-body);padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);transition:border-color .2s,box-shadow .2s;width:100%}
+      .kt input:focus,.kt select:focus{outline:none;border-color:var(--time);box-shadow:0 0 0 3px var(--time-tint)}
+      .kt-rows{display:grid;gap:8px;margin-bottom:18px}
+      .kt-row{display:grid;grid-template-columns:52px minmax(0,1fr) 110px 90px;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;transition:border-color .2s,transform .2s}
+      .kt-row:hover{border-color:var(--time);transform:translateX(2px)}
+      .kt-row .w{font:600 13px var(--f-mono);color:var(--dim)}
+      .kt-row .a{font-size:14px}
+      .kt-head{font-size:12px;font-weight:700;color:var(--dim);border:0;padding:0 10px}
+      .kt-head:hover{transform:none}
+      .kt-chart{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end;height:160px;border-bottom:1px solid var(--line);margin:8px 0 6px}
+      .kt-chart i{display:block;background:var(--band-2);border-radius:4px 4px 0 0;transition:height .45s cubic-bezier(.2,.8,.2,1)}
+      .kt-chart i.hit{background:var(--ok)}
+      .kt-line{position:absolute;left:0;right:0;border-top:2px dashed var(--time);transition:bottom .45s}
+      .kt-axis{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;font:600 12px var(--f-mono);color:var(--dim);text-align:center;margin-bottom:16px}
+      .kt-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+      .kt-kpi{border:1px solid var(--line);border-radius:10px;padding:12px;transition:transform .2s,border-color .2s}
+      .kt-kpi:hover{transform:translateY(-2px);border-color:var(--time)}
+      .kt-kpi b{display:block;font:800 22px/1.1 var(--f-head);color:var(--ink)}
+      .kt-kpi span{font-size:13px;color:var(--dim)}
+      @media(max-width:600px){.kt-row{grid-template-columns:40px minmax(0,1fr) 92px 72px;gap:6px}}
+      @media(prefers-reduced-motion:reduce){.kt *{transition:none!important}}
+      </style>
+      <h3>📉 Gap-to-benchmark tracker (try it)</h3>
+      <p class="audit-foot" style="margin:6px 0 16px">🧪 Illustrative numbers for one process path, not Amazon data. Change the benchmark, a week's result or a stage, and the chart and totals update.</p>
+      <div class="kt-set">
+        <label>🎯 Benchmark, units per hour<input type="number" id="kt-bench" value="120" min="1"></label>
+        <label>📍 Baseline, units per hour<input type="number" id="kt-base" value="98" min="1"></label>
+      </div>
+      <div class="kt-rows">
+        <div class="kt-row kt-head"><span>Week</span><span>Kaizen action</span><span>PDCA stage</span><span>UPH</span></div>
+        <div class="kt-row"><span class="w">W1</span><span class="a">Baseline measured on the floor</span><select id="kt-s1"><option>Check</option><option>Plan</option><option>Do</option><option selected>Act</option></select><input type="number" id="kt-u1" value="98"></div>
+        <div class="kt-row"><span class="w">W2</span><span class="a">Pack station laid out with 5S</span><select id="kt-s2"><option>Plan</option><option>Do</option><option>Check</option><option selected>Act</option></select><input type="number" id="kt-u2" value="103"></div>
+        <div class="kt-row"><span class="w">W3</span><span class="a">Tote replenishment moved ahead of peak</span><select id="kt-s3"><option>Plan</option><option>Do</option><option>Check</option><option selected>Act</option></select><input type="number" id="kt-u3" value="106"></div>
+        <div class="kt-row"><span class="w">W4</span><span class="a">Induct queue rebalanced across stations</span><select id="kt-s4"><option>Plan</option><option>Do</option><option selected>Check</option><option>Act</option></select><input type="number" id="kt-u4" value="109"></div>
+        <div class="kt-row"><span class="w">W5</span><span class="a">Recurring label printer fault fixed at its cause</span><select id="kt-s5"><option>Plan</option><option selected>Do</option><option>Check</option><option>Act</option></select><input type="number" id="kt-u5" value="111"></div>
+        <div class="kt-row"><span class="w">W6</span><span class="a">Cross-training for the evening peak</span><select id="kt-s6"><option selected>Plan</option><option>Do</option><option>Check</option><option>Act</option></select><input type="number" id="kt-u6" value=""></div>
+        <div class="kt-row"><span class="w">W7</span><span class="a">Standard work rewritten and trained</span><select id="kt-s7"><option selected>Plan</option><option>Do</option><option>Check</option><option>Act</option></select><input type="number" id="kt-u7" value=""></div>
+        <div class="kt-row"><span class="w">W8</span><span class="a">Best practice packaged for a second site</span><select id="kt-s8"><option selected>Plan</option><option>Do</option><option>Check</option><option>Act</option></select><input type="number" id="kt-u8" value=""></div>
+      </div>
+      <div class="kt-chart" id="kt-chart" aria-label="Units per hour by week against benchmark"></div>
+      <div class="kt-axis" aria-hidden="true"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span></div>
+      <div class="kt-kpis">
+        <div class="kt-kpi"><b id="kt-now">0</b><span>📈 Latest units per hour</span></div>
+        <div class="kt-kpi"><b id="kt-closed">0%</b><span>✅ Gap closed since baseline</span></div>
+        <div class="kt-kpi"><b id="kt-left">0</b><span>🎯 Units per hour still to benchmark</span></div>
+        <div class="kt-kpi"><b id="kt-act">0</b><span>🔒 Actions locked into standard work</span></div>
+      </div>
+      <script>
+      {
+        const root=document.getElementById('kaizen-tracker');
+        const chart=document.getElementById('kt-chart');
+        const num=id=>parseFloat(document.getElementById(id).value);
+        const run=()=>{
+          const bench=Math.max(1,num('kt-bench')||1), base=num('kt-base')||0;
+          const u=[1,2,3,4,5,6,7,8].map(i=>num('kt-u'+i));
+          const s=[1,2,3,4,5,6,7,8].map(i=>document.getElementById('kt-s'+i).value);
+          const top=Math.max(bench,...u.filter(x=>!isNaN(x)))*1.1;
+          chart.innerHTML=u.map(x=>isNaN(x)?'<i style="height:0"></i>':'<i class="'+(x>=bench?'hit':'')+'" style="height:'+(x/top*100)+'%" title="'+x+'"></i>').join('')+'<div class="kt-line" style="bottom:'+(bench/top*100)+'%"></div>';
+          const done=u.filter(x=>!isNaN(x)), now=done.length?done[done.length-1]:base;
+          const gap=bench-base, closed=gap>0?Math.max(0,Math.min(100,(now-base)/gap*100)):100;
+          document.getElementById('kt-now').textContent=Math.round(now);
+          document.getElementById('kt-closed').textContent=Math.round(closed)+'%';
+          document.getElementById('kt-left').textContent=Math.max(0,Math.round(bench-now));
+          document.getElementById('kt-act').textContent=s.slice(1).filter(x=>x==='Act').length;
+        };
+        root.addEventListener('input',run); root.addEventListener('change',run); run();
+      }
+      </script>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions you might have</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Why Amazon, a third time?</summary>
+        <div class="ans"><p>I applied to the ACES team in November and to Amazon Now operations in December. This role matches my background most closely of the three: a site's productivity charter, worked on the floor with Kaizen and PDCA, and shared across a network.</p><p>Finding where a process loses time and fixing it with the people who run it is the part of operations I have always liked best.</p></div>
+      </details>
+      <details>
+        <summary>What will I bring with me?</summary>
+        <div class="ans"><dl>
+          <dt>Improvement methods</dt><dd>Kaizen events, 5S, fishbone and 4M root-cause work, and Lean production planning.</dd>
+          <dt>Floor operations</dt><dd>Restaurants and a plant floor, opening to close, on any shift.</dd>
+          <dt>Standards</dt><dd>Checklists, launch documents and work instructions that teams followed after I wrote them.</dd>
+          <dt>Audits and safety</dt><dd>Food safety, health and safety and brand audits, and a plant floor run without accidents.</dd>
+          <dt>Data</dt><dd>Advanced Excel, Power BI and Python (pandas, NumPy).</dd>
+          <dt>People</dt><dd>Hiring, training plans, probation reviews and formal conduct procedures.</dd>
+        </dl></div>
+      </details>
+      <details>
+        <summary>When can I start?</summary>
+        <div class="ans"><p>Immediately. Relocation to Dubai is ready on my side, and I work any shift, including nights, weekends and public holidays.</p></div>
+      </details>
+      <details>
+        <summary>Qualifications and languages</summary>
+        <div class="ans"><p>MBA in Operations Management, Aston University. B.Tech in Mechanical Engineering. BCS Foundation and Practitioner certificates in Business Analysis. English, Hindi and Gujarati.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer class="close">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--band-dim)">Thank you for reading</p>
+    <h2>I would like to help an Amazon fulfilment centre close its gap to benchmark, one Kaizen at a time.</h2>
+    <div class="contact"><span>urvish.mb@gmail.com</span><span>+91 99988 28555</span><span>linkedin.com/in/urvishkumar-badreshiya</span></div>
+    <p class="fine">Personal page. Not affiliated with or endorsed by any employer named here. The day, the floor card and the tracker are illustrative.</p>
+  </div>
+</footer>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var tickets=[].slice.call(document.querySelectorAll('.ticket'));
+  var steps=[].slice.call(document.querySelectorAll('#steps li'));
+  var clockT=document.getElementById('clockT'), bar=document.getElementById('clockBar');
+  function setStage(i){
+    var t=tickets[i]; if(!t) return;
+    tickets.forEach(function(x,j){x.classList.toggle('on',j===i)});
+    steps.forEach(function(x,j){x.classList.toggle('on',j<=i)});
+    clockT.textContent=t.dataset.t; bar.style.width=t.dataset.p+'%';
+  }
+  setStage(0);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting) setStage(tickets.indexOf(e.target)); });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    tickets.forEach(function(t){io.observe(t)});
+  }
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce || !window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger);
+  // hero clock: the arc sweeps once on load and rests full
+  var arc=document.getElementById('heroArc');
+  gsap.from(arc,{strokeDashoffset:552.9,duration:1.6,ease:'power2.out'});
+  // stat rings and numbers count up when reached; they rest at their final values
+  document.querySelectorAll('.stat').forEach(function(s){
+    var a=s.querySelector('.arc'), n=s.querySelector('.num'), to=parseFloat(n.dataset.to), dec=+(n.dataset.dec||0), v={x:0};
+    gsap.from(a,{strokeDashoffset:263.9,duration:1.2,ease:'power2.out',immediateRender:false,scrollTrigger:{trigger:s,start:'top 85%',once:true}});
+    gsap.to(v,{x:to,duration:1.2,ease:'power2.out',immediateRender:false,scrollTrigger:{trigger:s,start:'top 85%',once:true},onUpdate:function(){n.textContent=v.x.toFixed(dec)}});
+  });
+  gsap.from('#planBar',{scaleX:0,duration:1.4,ease:'power2.out',immediateRender:false,scrollTrigger:{trigger:'#plan',start:'top 75%',once:true}});
+})();
+</script>
+
+</body>
+</html>
